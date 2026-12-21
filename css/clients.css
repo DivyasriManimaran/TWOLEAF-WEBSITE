@@ -1,0 +1,190 @@
+/* ==========================================================================
+   TWO LEAF ENGINEERING — Clients & Main Contractors
+   ========================================================================== */
+
+.clients-section{
+    position:relative;
+    background:
+        linear-gradient(180deg, rgba(8,28,52,.62) 0%, rgba(8,28,52,.30) 45%, rgba(8,28,52,.62) 100%),
+        url("../images/home/profile-background.jpg") center/cover no-repeat;
+    padding:90px 0;
+}
+@media (max-width:900px){
+    .clients-section{
+        background:
+            linear-gradient(180deg, rgba(8,28,52,.62) 0%, rgba(8,28,52,.30) 45%, rgba(8,28,52,.62) 100%),
+            url("../images/home/profile-background.jpg") 60% center/cover no-repeat;
+    }
+}
+
+.clients-head{
+    text-align:center;
+    max-width:700px;
+    margin:0 auto 60px;
+}
+
+.clients-head h2{
+    font-size:clamp(26px,3vw,36px);
+    margin-bottom:15px;
+    color:#fff;
+    text-shadow:0 2px 14px rgba(0,0,0,.45);
+}
+.clients-head .eyebrow{ color:#fff; text-shadow:0 1px 8px rgba(0,0,0,.5); }
+
+.clients-head p{
+    color:#fff;
+    font-size:16px;
+    text-shadow:0 1px 10px rgba(0,0,0,.5);
+}
+
+/* Single-line running strip, drifting slowly.
+   Tap/click any logo to freeze everything; tap again to run. */
+
+.clients-marquee{
+    max-width:1320px;
+    margin:auto;
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    gap:22px;
+    padding:6px 0 4px;
+}
+
+.clients-row{
+    overflow:hidden;
+    padding:26px 0;               /* room for the lift / pop so it isn't clipped */
+    -webkit-mask-image:linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+    mask-image:linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+}
+
+.clients-track{
+    display:flex;
+    align-items:center;
+    gap:24px;
+    width:max-content;
+    will-change:transform;
+    animation:clientsLeft 32s linear infinite;      /* medium speed (JS fine-tunes it to ~110px/s) */
+}
+
+@keyframes clientsLeft { from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+
+/* paused (tap) — freezes both lanes together */
+.clients-marquee.is-paused .clients-track{ animation-play-state:paused; }
+
+/* Logo card */
+
+.client-logo{
+    flex:none;
+    position:relative;
+    width:240px;
+    height:140px;
+    margin:0;
+    background:#fff;
+    border:1px solid #fff;
+    border-radius:14px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:14px 18px 18px;
+    font:inherit;
+    cursor:pointer;
+    overflow:hidden;
+    -webkit-tap-highlight-color:transparent;
+    box-shadow:0 8px 24px rgba(0,0,0,.28);
+    transition:transform .45s cubic-bezier(.34,1.56,.64,1), box-shadow .35s ease, border-color .3s ease;
+}
+
+/* orange accent bar that sweeps in along the bottom */
+.client-logo::after{
+    content:"";
+    position:absolute; left:0; bottom:0; height:4px; width:100%;
+    background:linear-gradient(90deg, var(--orange,#FF7A1A), #ffb066);
+    transform:scaleX(0); transform-origin:left;
+    transition:transform .45s ease;
+}
+
+.client-logo img{
+    width:100%;
+    height:84px;
+    object-fit:contain;
+    image-rendering:auto;
+    filter:none;
+    transition:filter .3s ease, transform .45s cubic-bezier(.34,1.56,.64,1);
+    pointer-events:none;
+    user-select:none;
+}
+
+/* company name slides up from the bottom when a logo is selected */
+.client-name{
+    position:absolute; left:8px; right:8px; bottom:9px;
+    font:600 11.5px/1.2 'Public Sans',sans-serif;
+    color:var(--navy,#0B2A4A);
+    text-align:center;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    opacity:0; transform:translateY(8px);
+    transition:opacity .3s ease, transform .3s ease;
+}
+
+.client-logo:hover,
+.client-logo:focus-visible{
+    transform:translateY(-6px);
+    box-shadow:0 15px 35px rgba(0,0,0,.12);
+    border-color:transparent;
+    outline:none;
+}
+.client-logo:hover::after,
+.client-logo:focus-visible::after{ transform:scaleX(1); }
+
+/* selected = the logo you tapped while the strip is frozen */
+.client-logo.is-active{
+    transform:translateY(-8px) scale(1.12);
+    z-index:3;
+    border-color:var(--orange,#FF7A1A);
+    box-shadow:0 22px 44px rgba(0,0,0,.18), 0 0 0 4px rgba(255,122,26,.16);
+}
+.client-logo.is-active img{ transform:translateY(-8px) scale(1.04); }
+.client-logo.is-active::after{ transform:scaleX(1); }
+.client-logo.is-active .client-name{ opacity:1; transform:translateY(0); }
+
+/* Hint pill under the strip */
+.clients-hint{
+    align-self:center;
+    display:inline-flex; align-items:center; gap:10px;
+    margin-top:4px;
+    padding:8px 16px;
+    border-radius:999px;
+    background:rgba(255,255,255,.95);
+    border:1px solid #fff;
+    font:600 12.5px/1 'Public Sans',sans-serif;
+    color:var(--ink-soft,#5A6673);
+    box-shadow:0 3px 10px rgba(0,0,0,.04);
+}
+.hint-dot{
+    width:8px; height:8px; border-radius:50%;
+    background:var(--orange,#FF7A1A);
+    animation:hintPulse 1.6s ease-in-out infinite;
+}
+.clients-marquee.is-paused .hint-dot{ animation:none; background:#8A96A3; }
+@keyframes hintPulse{ 0%,100%{ box-shadow:0 0 0 0 rgba(255,122,26,.5);} 50%{ box-shadow:0 0 0 6px rgba(255,122,26,0);} }
+
+@media (prefers-reduced-motion: reduce){
+    .clients-track{ animation:none; }
+    .clients-row{ overflow-x:auto; }
+}
+
+/* Tablet */
+@media(max-width:992px){
+    .client-logo{ width:200px; height:120px; }
+}
+
+/* Mobile */
+@media(max-width:768px){
+    .clients-marquee{ gap:14px; }
+    .client-logo{ width:160px; height:100px; padding:10px 12px 12px; border-radius:12px; }
+    .client-logo img{ height:60px; }
+    .client-name{ font-size:10.5px; bottom:6px; }
+    .clients-track{ gap:14px; }
+    .client-logo.is-active{ transform:translateY(-4px) scale(1.08); }
+    .clients-hint{ font-size:11.5px; padding:7px 13px; }
+}
